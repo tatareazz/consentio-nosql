@@ -4,6 +4,91 @@
 > **Entregue:** **9 tipos de vértice** e **14 tipos de relacionamento**, todos com direção, 34 vértices e 57 arestas com os mesmos dados de exemplo do MongoDB.
 > **Arquivo:** [`01_criar_grafo_consentio.cypher`](01_criar_grafo_consentio.cypher) · **Visual:** aba **Grafo** de [`docs/index.html`](../docs/index.html)
 
+## Ver o grafo
+
+> 🔗 **Grafo interativo (arraste os vértices, clique nas consultas):** [tatareazz.github.io/consentio-nosql/#grafo](https://tatareazz.github.io/consentio-nosql/#grafo)
+
+### Modelo: 9 tipos de vértice e 14 tipos de relacionamento
+
+O GitHub desenha este diagrama a partir do código Mermaid. Cada caixa é um **rótulo** de vértice e cada seta é um **tipo de relacionamento**, com a direção usada no Cypher.
+
+```mermaid
+flowchart LR
+    PROF[":Profissional<br/>(+ :Dentista)"]
+    CLI[":Clinica"]
+    PAC[":Paciente"]
+    ALE[":Alergia"]
+    PROC[":Procedimento"]
+    MOD[":ModeloTermo"]
+    DOC[":Documento"]
+    CON[":Consulta"]
+    LOT[":LoteProduto"]
+
+    PROF -- "TRABALHA_EM" --> CLI
+    PAC -- "PACIENTE_DE" --> CLI
+    PAC -- "TEM_ALERGIA" --> ALE
+    PROF -- "REALIZA" --> PROC
+    PROC -- "USA_MODELO" --> MOD
+    PROC -- "PODE_EXPOR_A" --> ALE
+    PAC -- "AGENDOU" --> CON
+    PROF -- "ATENDE" --> CON
+    CON -- "PARA" --> PROC
+    PROF -- "EMITIU" --> DOC
+    PAC -- "RECEBEU_TERMO" --> DOC
+    DOC -- "REFERENTE_A" --> PROC
+    DOC -- "BASEADO_EM" --> MOD
+    PAC -- "TRATADO_COM" --> LOT
+
+    classDef paciente fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef prof fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef alergia fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef proc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef outro fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    class PAC paciente
+    class PROF prof
+    class ALE alergia
+    class PROC proc
+    class CLI,MOD,DOC,CON,LOT outro
+```
+
+### Os dados: 34 vértices e 57 arestas
+
+Captura da aba **Grafo** da demo, com os dados de exemplo (os mesmos do MongoDB):
+
+![Grafo do Consentio com 34 vértices e 57 arestas](../docs/img/grafo-a4.png)
+
+Cores: verde = `:Paciente` · roxo = `:Profissional:Dentista` (lilás claro = só `:Profissional`, a secretária) · cinza = `:Clinica` · vermelho = `:Alergia` · azul = `:Procedimento` · marrom = `:ModeloTermo` · laranja = `:Documento` · azul-petróleo = `:Consulta` · rosa = `:LoteProduto`.
+
+### A consulta principal no grafo: alerta de alergia (Q2)
+
+O caminho fecha um **ciclo** na Helena: ela agendou uma profilaxia, a profilaxia pode expor a látex, e ela tem alergia a látex. O Dr. Lucas, que atende a consulta, deve ser avisado.
+
+```mermaid
+flowchart LR
+    H["Helena Costa Almeida<br/>:Paciente"]
+    C["Consulta 04/11, 16h<br/>:Consulta (agendado)"]
+    P["Profilaxia (limpeza)<br/>:Procedimento"]
+    L["látex<br/>:Alergia"]
+    D["Dr. Lucas Ferreira<br/>:Profissional:Dentista"]
+
+    H -- "AGENDOU" --> C
+    C -- "PARA" --> P
+    P -- "PODE_EXPOR_A<br/>luvas e taça de borracha" --> L
+    H -- "TEM_ALERGIA<br/>registrada na anamnese" --> L
+    D -- "ATENDE" --> C
+
+    classDef paciente fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef alerta fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:3px
+    classDef outro fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    class H paciente
+    class L alerta
+    class C,P,D outro
+```
+
+Na demo, o mesmo caminho aparece destacado no grafo completo:
+
+![Consulta Q2 destacada no grafo](../docs/img/grafo-a4-alerta-alergia.png)
+
 ---
 
 ## 1. Por que um grafo faz sentido no Consentio

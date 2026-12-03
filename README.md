@@ -345,6 +345,51 @@ O MongoDB guarda o paciente com tudo embutido; o **Neo4j** guarda **quem está l
 |---|---|
 | `:Clinica`, `:Profissional` (+ `:Dentista`), `:Paciente`, `:Alergia`, `:Procedimento`, `:ModeloTermo`, `:Documento`, `:Consulta`, `:LoteProduto` | `TRABALHA_EM`, `PACIENTE_DE`, `TEM_ALERGIA`, `REALIZA`, `USA_MODELO`, `PODE_EXPOR_A`, `AGENDOU`, `ATENDE`, `PARA`, `EMITIU`, `RECEBEU_TERMO`, `REFERENTE_A`, `BASEADO_EM`, `TRATADO_COM` |
 
+> 🔗 **Ver o grafo interativo:** [tatareazz.github.io/consentio-nosql/#grafo](https://tatareazz.github.io/consentio-nosql/#grafo)
+
+```mermaid
+flowchart LR
+    PROF[":Profissional<br/>(+ :Dentista)"]
+    CLI[":Clinica"]
+    PAC[":Paciente"]
+    ALE[":Alergia"]
+    PROC[":Procedimento"]
+    MOD[":ModeloTermo"]
+    DOC[":Documento"]
+    CON[":Consulta"]
+    LOT[":LoteProduto"]
+
+    PROF -- "TRABALHA_EM" --> CLI
+    PAC -- "PACIENTE_DE" --> CLI
+    PAC -- "TEM_ALERGIA" --> ALE
+    PROF -- "REALIZA" --> PROC
+    PROC -- "USA_MODELO" --> MOD
+    PROC -- "PODE_EXPOR_A" --> ALE
+    PAC -- "AGENDOU" --> CON
+    PROF -- "ATENDE" --> CON
+    CON -- "PARA" --> PROC
+    PROF -- "EMITIU" --> DOC
+    PAC -- "RECEBEU_TERMO" --> DOC
+    DOC -- "REFERENTE_A" --> PROC
+    DOC -- "BASEADO_EM" --> MOD
+    PAC -- "TRATADO_COM" --> LOT
+
+    classDef paciente fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef prof fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef alergia fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef proc fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef outro fill:#f1f5f9,stroke:#64748b,color:#1e293b
+    class PAC paciente
+    class PROF prof
+    class ALE alergia
+    class PROC proc
+    class CLI,MOD,DOC,CON,LOT outro
+```
+
+![Grafo do Consentio com 34 vértices e 57 arestas](docs/img/grafo-a4.png)
+
+Cores: verde = `:Paciente` · roxo = `:Profissional:Dentista` (lilás claro = só `:Profissional`, a secretária) · cinza = `:Clinica` · vermelho = `:Alergia` · azul = `:Procedimento` · marrom = `:ModeloTermo` · laranja = `:Documento` · azul-petróleo = `:Consulta` · rosa = `:LoteProduto`.
+
 **Consulta principal: alerta de alergia.** O padrão fecha um ciclo e encontra a Helena (alérgica a látex) agendada para profilaxia, que usa luvas de látex:
 ```cypher
 MATCH (p:Paciente)-[:AGENDOU]->(c:Consulta)-[:PARA]->(pr:Procedimento)-[e:PODE_EXPOR_A]->(a:Alergia)<-[:TEM_ALERGIA]-(p),
@@ -372,7 +417,8 @@ Na demo visual, aba **Grafo**: arraste os vértices, clique em um para ver propr
 .
 ├── README.md                        # descrição do sistema, modelagem e instruções
 ├── docs/
-│   └── index.html                   # demo visual (GitHub Pages): 5 telas, sem backend
+│   ├── index.html                   # demo visual (GitHub Pages): 5 telas, sem backend
+│   └── img/                         # imagens do grafo da A4 usadas no README e no DEFESA_A4
 ├── neo4j/                           # Neo4j (A4)
 │   ├── 01_criar_grafo_consentio.cypher  # vértices, relacionamentos e consultas Q1–Q8
 │   └── DEFESA_A4.md                 # explicação linha por linha e perguntas prováveis
