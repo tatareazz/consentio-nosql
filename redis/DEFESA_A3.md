@@ -1,6 +1,6 @@
 # Atividade A3 — Redis no Consentio (guia de defesa)
 
-Este guia explica **cada decisão e cada comando** da A3, para responder qualquer pergunta na apresentação.
+Este guia explica **cada decisão e cada comando** da A3, para responder qualquer pergunta na apresentação. A seção 3 traz o **roteiro passo a passo no redis-cli com as respostas reais**.
 
 - **Parte 1:** cache de login de usuário
 - **Parte 2:** estatísticas de uso com estruturas probabilísticas (Bloom Filter, HyperLogLog, Count-Min Sketch)
@@ -252,7 +252,69 @@ this.k = Math.round((this.m / capacidade) * Math.LN2);             // k = (m/n)�
 
 ---
 
-## 3. Trade-offs (perguntas prováveis)
+## 3. Roteiro passo a passo no redis-cli (com as respostas reais)
+
+> Atende à observação do professor: "saber o passo a passo dos comandos do redis".
+> Respostas copiadas de uma execução real (`npm run cli:login`, `cli:hll`, `cli:manual`). Para repetir, rode os mesmos comandos, ou cole linha a linha no `redis-cli` / RedisInsight.
+
+### 3.1 Cache de login (`cli/01_cache_login.redis`)
+
+| # | Comando | Resposta | O que significa |
+|---|---|---|---|
+| 1 | `HSET consentio:usuario:email:mayra@sorrisopleno.com.br id 65c…001 nome "Dra. Mayra Oliveira" papel administrador clinica_id 65b…001 ativo true senha_hash "scrypt$<salt>$<hash>"` | `(integer) 6` | **Cache miss:** a aplicação buscou no MongoDB e gravou 6 campos no Hash (só o hash da senha) |
+| 2 | `EXPIRE consentio:usuario:email:mayra@sorrisopleno.com.br 600` | `(integer) 1` | O cache vale 10 minutos (1 = TTL aplicado) |
+| 3 | `HGETALL consentio:usuario:email:mayra@sorrisopleno.com.br` | `1) id 2) 65c…001 3) nome 4) Dra. Mayra Oliveira …` | **Cache hit:** o próximo login lê daqui, sem ir ao MongoDB |
+| 4 | `TTL consentio:usuario:email:mayra@sorrisopleno.com.br` | `(integer) 600` | Segundos restantes (−2 = não existe; −1 = sem prazo) |
+| 5 | `HSET consentio:sessao:tok123abc usuario_id 65c…001 nome "Dra. Mayra Oliveira" papel administrador clinica_id 65b…001 permissoes "pacientes:ler,documentos:gerar,agenda:editar" ip 177.10.20.30` | `(integer) 6` | Senha conferida: cria a **sessão** |
+| 6 | `EXPIRE consentio:sessao:tok123abc 3600` | `(integer) 1` | A sessão dura 1 hora |
+| 7 | `SADD consentio:usuario:65c…001:sessoes tok123abc` | `(integer) 1` | Registra o token no conjunto de sessões do usuário |
+| 8 | `HGETALL consentio:sessao:tok123abc` | `1) usuario_id 2) 65c…001 … 9) permissoes 10) pacientes:ler,…` | **A cada página:** valida quem é e o que pode, sem MongoDB |
+| 9 | `EXPIRE consentio:sessao:tok123abc 3600` | `(integer) 1` | Renova o prazo (**expiração deslizante**) |
+| 10 | `INCR consentio:login:falhas:recepcao@sorrisopleno.com.br` | `(integer) 1` | 1ª senha errada: contador criado com 1 |
+| 11 | `EXPIRE consentio:login:falhas:recepcao@sorrisopleno.com.br 900` | `(integer) 1` | Janela de 15 min começa no **1º** erro |
+| 12 | `INCR …falhas…` (mais 4 vezes) | `2`, `3`, `4`, `5` | Cada erro soma 1, de forma atômica |
+| 13 | `GET consentio:login:falhas:recepcao@sorrisopleno.com.br` | `"5"` | Chegou a 5: a aplicação **bloqueia** |
+| 14 | `TTL consentio:login:falhas:recepcao@sorrisopleno.com.br` | `(integer) 900` | Bloqueado por mais 900 s |
+| 15 | `DEL consentio:sessao:tok123abc` | `(integer) 1` | **Logout:** apaga a sessão |
+| 16 | `SREM consentio:usuario:65c…001:sessoes tok123abc` | `(integer) 1` | Tira o token do conjunto |
+| 17 | `EXISTS consentio:sessao:tok123abc` | `(integer) 0` | Confirma: a sessão não existe mais |
+| 18 | `DEL consentio:usuario:email:mayra@sorrisopleno.com.br` | `(integer) 1` | **Invalidação:** a senha mudou no MongoDB, então o cache é apagado |
+| 19 | `SCAN 0 MATCH consentio:* COUNT 100` | `1) "0" 2) 1) consentio:login:falhas:recepcao@…` | Lista as chaves sem travar o Redis (sobrou só o bloqueio, que expira sozinho) |
+
+No sistema, os passos 1 e 2 (e 5 a 7) rodam dentro de `MULTI … EXEC`: o Redis executa o grupo de uma vez e responde `QUEUED` para cada comando e a lista de respostas no `EXEC`. Assim nenhuma chave fica sem TTL se o processo cair no meio.
+
+### 3.2 HyperLogLog (`cli/02_hyperloglog.redis`)
+
+| # | Comando | Resposta | O que significa |
+|---|---|---|---|
+| 1 | `PFADD consentio:cli:hll:ativos:2026-11-18 u1 u2 u3 u1 u1 u4` | `(integer) 1` | 6 acessos, mas só 4 usuários diferentes; 1 = a estimativa mudou |
+| 2 | `PFADD consentio:cli:hll:ativos:2026-11-19 u2 u3 u5 u6 u2` | `(integer) 1` | Outro dia: 4 diferentes |
+| 3 | `PFCOUNT consentio:cli:hll:ativos:2026-11-18` | `(integer) 4` | Repetidos não contam de novo |
+| 4 | `PFCOUNT consentio:cli:hll:ativos:2026-11-19` | `(integer) 4` | |
+| 5 | `PFMERGE consentio:cli:hll:ativos:semana-47 …2026-11-18 …2026-11-19` | `OK` | Une os dias |
+| 6 | `PFCOUNT consentio:cli:hll:ativos:semana-47` | `(integer) 6` | u1…u6: **6**, e não 4 + 4 = 8 (u2 e u3 apareceram nos dois dias) |
+| 7 | `PFADD consentio:cli:hll:pacientes:65b…001:2026-11-19 65d…001 65d…002 65d…001` | `(integer) 1` | Pacientes atendidos na clínica no dia |
+| 8 | `PFCOUNT consentio:cli:hll:pacientes:65b…001:2026-11-19` | `(integer) 2` | 2 pacientes únicos |
+| 9 | `MEMORY USAGE consentio:cli:hll:ativos:semana-47` | `(integer) 111` | Poucos itens: representação esparsa de 111 bytes (com milhares, no máximo ~12 KB) |
+| 10 | `EXPIRE consentio:cli:hll:ativos:2026-11-19 7776000` | `(integer) 1` | Estatística diária some em 90 dias |
+
+### 3.3 Bloom Filter e Count-Min Sketch "na mão" (`cli/04_bloom_cms_sem_modulo.redis`)
+
+| # | Comando | Resposta | O que significa |
+|---|---|---|---|
+| 1 | `SETBIT consentio:cli:bf:demo 1021 1` (e 40877, 77310) | `(integer) 0` (cada) | **Inserir** um e-mail = ligar os bits que os hashes apontam; 0 = o bit estava desligado |
+| 2 | `GETBIT consentio:cli:bf:demo 1021` (e 40877, 77310) | `(integer) 1` (cada) | **Consultar** o mesmo e-mail: todos os bits em 1 → "talvez exista" |
+| 3 | `GETBIT consentio:cli:bf:demo 5000` | `(integer) 0` | Outro e-mail cai num bit 0 → "**com certeza não existe**" |
+| 4 | `BITCOUNT consentio:cli:bf:demo` | `(integer) 3` | Bits ligados no filtro |
+| 5 | `HINCRBY consentio:cli:cms:demo 0:3 1` e `HINCRBY … 1:7 1` | `(integer) 1` e `(integer) 1` | `documento_gerado` +1 na linha 0 (coluna 3) e na linha 1 (coluna 7) |
+| 6 | `HINCRBY consentio:cli:cms:demo 0:3 5` e `HINCRBY … 1:2 5` | `(integer) 6` e `(integer) 5` | `agenda_consultada` +5: **colide** na linha 0 (coluna 3), mas não na linha 1 |
+| 7 | `HMGET consentio:cli:cms:demo 0:3 1:7` | `1) "6" 2) "1"` | Contadores de `documento_gerado`: estimativa = **menor** = **1**, o valor certo; o 6 era colisão |
+
+Com o módulo RedisBloom (Redis 8, Redis Stack, Redis Cloud), os mesmos passos são `BF.RESERVE` / `BF.ADD` / `BF.EXISTS` e `CMS.INITBYDIM` / `CMS.INCRBY` / `CMS.QUERY` (`cli/03_bloom_cms_redisstack.redis`). O algoritmo é o mesmo.
+
+---
+
+## 4. Trade-offs (perguntas prováveis)
 
 **"E se o Redis cair?"**
 O Redis é **cache**, não fonte da verdade. O login volta a consultar o MongoDB direto (mais lento, mas funciona). As sessões ativas se perdem e os usuários precisam logar de novo. Para evitar isso, há persistência (AOF/RDB) ou réplica. As estatísticas são aproximadas por natureza e podem ser recalculadas a partir da auditoria no MongoDB.
@@ -291,7 +353,7 @@ Contar únicos exatos exige guardar todos os IDs (o SET de 100 mil pacientes ocu
 
 ---
 
-## 4. Glossário rápido
+## 5. Glossário rápido
 
 - **Cache hit / miss:** o dado foi ou não encontrado no Redis.
 - **Cache-aside:** a aplicação lê do cache e, no miss, busca no banco e grava no cache.

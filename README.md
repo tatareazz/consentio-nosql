@@ -163,7 +163,7 @@ A auditoria fica em um banco separado para isolar permissões (a aplicação só
 
 ## 4. Funcionalidades com pipelines de agregação (Atividade A2)
 
-Estão no final de `scripts/03_consultas_exemplo.js`.
+Estão no final de `scripts/03_consultas_exemplo.js`. 📄 **Explicação estágio por estágio e perguntas prováveis:** [`scripts/DEFESA_A2.md`](scripts/DEFESA_A2.md)
 
 | # | Funcionalidade | Coleção(ões) | Etapas do pipeline |
 |---|---|---|---|
@@ -254,7 +254,7 @@ O MongoDB continua sendo o banco principal. O **Redis** (NoSQL chave-valor, em m
 | **HyperLogLog** | Usuários ativos únicos por dia/semana; pacientes únicos por clínica | `PFADD`, `PFCOUNT`, `PFMERGE` |
 | **Count-Min Sketch** | Frequência de ações (termos gerados, fichas abertas, agenda) e horário de pico | `CMS.INITBYDIM`, `CMS.INCRBY`, `CMS.QUERY` (ou `HINCRBY`) |
 
-📄 **Explicação completa, linha por linha, com fluxo e trade-offs:** [`redis/DEFESA_A3.md`](redis/DEFESA_A3.md)
+📄 **Explicação completa, linha por linha, com fluxo e trade-offs:** [`redis/DEFESA_A3.md`](redis/DEFESA_A3.md) (a seção 3 tem o roteiro no `redis-cli` com as respostas reais de cada comando)
 
 ### Passo a passo dos comandos Redis
 
@@ -379,7 +379,8 @@ Na demo visual, aba **Grafo**: arraste os vértices, clique em um para ver propr
 ├── scripts/                         # MongoDB (A1 e A2)
 │   ├── 01_criar_estrutura.js        # cria bancos, coleções, validações e índices
 │   ├── 02_inserir_exemplos.js       # insere documentos de exemplo
-│   └── 03_consultas_exemplo.js      # consultas e agregações (inclui as 2 da A2)
+│   ├── 03_consultas_exemplo.js      # consultas e agregações (inclui as 2 da A2)
+│   └── DEFESA_A2.md                 # pipelines A2 estágio por estágio e perguntas prováveis
 └── redis/                           # Redis (A3)
     ├── DEFESA_A3.md                 # explicação linha por linha, fluxo e trade-offs
     ├── package.json                 # dependência "redis" e atalhos npm run ...
