@@ -1,7 +1,7 @@
-# Consentio — Bancos de dados NoSQL (MongoDB + Redis)
+# Consentio — Bancos de dados NoSQL (MongoDB, Redis e Neo4j)
 
 > ## 🔗 [Acessar Demo Visual do Sistema (GitHub Pages)](https://tatareazz.github.io/consentio-nosql/)
-> Interface navegável com 4 telas: **Visão geral**, **Pacientes** (documento MongoDB com anamnese embutida), **Documentos** (pipelines A2 executados estágio por estágio) e **Monitor Redis** (cache de login, Bloom Filter, HyperLogLog e Count-Min Sketch, com o comando exato de cada clique). Roda 100% no navegador, sem backend; também abre direto com duplo clique em [`docs/index.html`](docs/index.html).
+> Interface navegável com 5 telas: **Visão geral**, **Pacientes** (documento MongoDB com anamnese embutida), **Documentos** (pipelines A2 executados estágio por estágio), **Monitor Redis** (cache de login, Bloom Filter, HyperLogLog e Count-Min Sketch, com o comando exato de cada clique) e **Grafo Neo4j** (vértices, arestas e consultas Cypher da A4 destacadas no grafo). Roda 100% no navegador, sem backend; também abre direto com duplo clique em [`docs/index.html`](docs/index.html).
 >
 > **Para ativar o link:** no GitHub, abra **Settings → Pages**.
 > Em *Build and deployment*, escolha **Source: Deploy from a branch**, **Branch: `main`** e **Folder: `/docs`**, e clique em **Save**.
@@ -14,6 +14,7 @@ Repositório das atividades de NoSQL do sistema **Consentio**:
 | A1 | MongoDB Atlas | Documentos | Descrição do sistema, bancos, coleções com validação e índices, documentos de exemplo |
 | A2 | MongoDB Atlas | Documentos | 2 funcionalidades com pipelines de agregação diferentes |
 | A3 | Redis | Chave-valor em memória | Cache de login de usuário e estatísticas com Bloom Filter, HyperLogLog e Count-Min Sketch |
+| A4 | Neo4j | Grafo | Grafo com 9 tipos de vértice e 14 tipos de relacionamento (alerta de alergia, recall de lote, impacto de revisão de termo) |
 | Visual | — | Interface web | [`docs/index.html`](docs/index.html): demo navegável das três atividades (GitHub Pages) |
 
 Site do sistema: https://consentio.com.br
@@ -336,12 +337,45 @@ Com o `redis-cli` instalado: `grep -v '^#' cli/01_cache_login.redis | redis-cli 
 
 ---
 
-## 7. Estrutura do repositório
+## 7. Atividade A4 — Neo4j: grafo de relações do Consentio
+
+O MongoDB guarda o paciente com tudo embutido; o **Neo4j** guarda **quem está ligado a quem**, com os mesmos ids. Requisito: pelo menos 2 tipos de vértice e 2 de relacionamento. Entregue: **9 tipos de vértice** e **14 tipos de relacionamento** (34 vértices e 57 arestas).
+
+| Vértices | Relacionamentos (todos com direção) |
+|---|---|
+| `:Clinica`, `:Profissional` (+ `:Dentista`), `:Paciente`, `:Alergia`, `:Procedimento`, `:ModeloTermo`, `:Documento`, `:Consulta`, `:LoteProduto` | `TRABALHA_EM`, `PACIENTE_DE`, `TEM_ALERGIA`, `REALIZA`, `USA_MODELO`, `PODE_EXPOR_A`, `AGENDOU`, `ATENDE`, `PARA`, `EMITIU`, `RECEBEU_TERMO`, `REFERENTE_A`, `BASEADO_EM`, `TRATADO_COM` |
+
+**Consulta principal: alerta de alergia.** O padrão fecha um ciclo e encontra a Helena (alérgica a látex) agendada para profilaxia, que usa luvas de látex:
+```cypher
+MATCH (p:Paciente)-[:AGENDOU]->(c:Consulta)-[:PARA]->(pr:Procedimento)-[e:PODE_EXPOR_A]->(a:Alergia)<-[:TEM_ALERGIA]-(p),
+      (d:Dentista)-[:ATENDE]->(c)
+WHERE c.status IN ["agendado", "confirmado"]
+RETURN p.nome, a.nome, pr.nome, e.contexto, c.inicio, d.nome;
+```
+O script também traz: contagem de tipos (prova do requisito), termos pendentes, recall do lote C1234AB, quem pode atender, impacto de revisar um modelo, vizinhança de um paciente e carga por dentista.
+
+📄 **Explicação linha por linha e perguntas prováveis:** [`neo4j/DEFESA_A4.md`](neo4j/DEFESA_A4.md)
+
+### Como executar
+1. Crie uma instância grátis no **Neo4j AuraDB Free** (https://neo4j.com/cloud/aura-free/) ou use o **Neo4j Desktop**.
+2. Abra o **Query** / **Neo4j Browser**, cole [`neo4j/01_criar_grafo_consentio.cypher`](neo4j/01_criar_grafo_consentio.cypher) e execute. O script apaga só os nós do Consentio e pode rodar várias vezes.
+3. Veja o grafo com `MATCH (n)-[r]->(m) RETURN n, r, m` e rode as consultas Q1 a Q8 do final do arquivo.
+
+Pelo terminal: `cypher-shell -a neo4j+s://<host> -u neo4j -p <senha> -f neo4j/01_criar_grafo_consentio.cypher`
+
+Na demo visual, aba **Grafo**: arraste os vértices, clique em um para ver propriedades e ligações, ou clique numa consulta para ver o caminho destacado e o resultado.
+
+---
+
+## 8. Estrutura do repositório
 ```
 .
 ├── README.md                        # descrição do sistema, modelagem e instruções
 ├── docs/
-│   └── index.html                   # demo visual (GitHub Pages): 4 telas, sem backend
+│   └── index.html                   # demo visual (GitHub Pages): 5 telas, sem backend
+├── neo4j/                           # Neo4j (A4)
+│   ├── 01_criar_grafo_consentio.cypher  # vértices, relacionamentos e consultas Q1–Q8
+│   └── DEFESA_A4.md                 # explicação linha por linha e perguntas prováveis
 ├── scripts/                         # MongoDB (A1 e A2)
 │   ├── 01_criar_estrutura.js        # cria bancos, coleções, validações e índices
 │   ├── 02_inserir_exemplos.js       # insere documentos de exemplo

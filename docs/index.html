@@ -218,6 +218,35 @@ pre{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .empty{padding:18px;text-align:center;color:var(--text-3);font-size:13px;border:1px dashed var(--border-strong);border-radius:12px}
 .preview-text{font-size:13px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-style:italic}
+/* grafo neo4j (A4) */
+.tag.neo{background:#eef2ff;color:#4338ca}
+.g-graph{grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:start}
+#graph{width:100%;height:auto;display:block;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;touch-action:none;user-select:none}
+#graph .gn{cursor:grab}
+#graph .gn circle{stroke:var(--surface);stroke-width:2}
+#graph .gn.sel circle:first-child{stroke:var(--text);stroke-width:3}
+#graph .gnl{font-size:11.5px;font-weight:600;fill:var(--text);text-anchor:middle;paint-order:stroke;stroke:var(--surface-2);stroke-width:3.5px;stroke-linejoin:round}
+#graph .gel{font-size:8.5px;font-weight:600;fill:var(--text-2);text-anchor:middle;paint-order:stroke;stroke:var(--surface-2);stroke-width:3px;letter-spacing:.02em}
+#graph line{stroke-width:1.4}
+#graph .ge.hot line{stroke-width:2.6}
+#graph .dim{opacity:.18}
+#graph .gn:focus{outline:none}#graph .gn:focus circle:first-child{stroke:var(--text);stroke-width:3}
+.glegend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.glegend .lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--text-2);font-family:var(--mono)}
+.glegend .lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.glegend .lg b{font-family:var(--sans);color:var(--text)}
+.glegend .lg.off{opacity:.4;text-decoration:line-through}
+.qlist{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.qbtn{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--text)}
+.qbtn span{font-size:12px;color:var(--text-2)}
+.qbtn:hover{border-color:var(--border-strong)}
+.qbtn.on{border-color:#4338ca;background:#eef2ff}
+#gSchema td{white-space:nowrap}
+#gSchema td:last-child{white-space:normal}
+.gdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+:root[data-theme="dark"] .tag.neo,:root[data-theme="dark"] .qbtn.on{background:#1e1b4b;color:#c7d2fe}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.neo,:root:not([data-theme="light"]) .qbtn.on{background:#1e1b4b;color:#c7d2fe}}
+@media (max-width:1180px){.g-graph{grid-template-columns:minmax(0,1fr)}}
 /* responsive */
 @media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){.g-side,.g2{grid-template-columns:minmax(0,1fr)}}
@@ -226,13 +255,16 @@ pre{margin:0}
   .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 16px;gap:10px;border-right:0;border-bottom:1px solid var(--border)}
   .brand small,.side-foot,.nav .sub{display:none}
   .nav{flex-direction:row;flex:1;justify-content:flex-end;gap:2px}
-  .nav button{padding:8px 10px;flex-direction:column;gap:2px;font-size:11px}
+  .nav button{padding:8px 8px;flex-direction:column;gap:2px;font-size:11px}
   main{padding:16px 16px 40px}
 }
 @media (max-width:560px){
   .g4,.g3{grid-template-columns:minmax(0,1fr)}
   .form-grid{grid-template-columns:minmax(0,1fr)}
   .brand b{display:none}
+  .brand{display:none}
+  .nav{justify-content:space-between}
+  .nav button{padding:6px 4px;font-size:10.5px}
   .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bar-row{grid-template-columns:90px 1fr 38px}
   .arch{grid-template-columns:1fr}.arch .arrow{transform:rotate(90deg)}
@@ -246,16 +278,17 @@ pre{margin:0}
   <aside class="side">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M20 14c-6 0-10 5-10 12 0 10 5 15 7 23 1 5 6 5 7 0l3-10c1-4 6-4 7 0l3 10c1 5 6 5 7 0 2-8 7-13 7-23 0-7-4-12-10-12-4 0-7 2-11 2s-7-2-10-2z" fill="#fff"/></svg></div>
-      <div><b>Consentio</b><small>Demo NoSQL · MongoDB + Redis</small></div>
+      <div><b>Consentio</b><small>Demo NoSQL · MongoDB, Redis e Neo4j</small></div>
     </div>
     <nav class="nav" aria-label="Telas">
       <button data-go="dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Visão geral<span class="sub">Dashboard da clínica</span></span></button>
       <button data-go="pacientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-6-5-7"/></svg><span>Pacientes<span class="sub">MongoDB · documentos</span></span></button>
       <button data-go="documentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Documentos<span class="sub">Pipelines A2</span></span></button>
       <button data-go="redis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Redis<span class="sub">Cache e estatísticas A3</span></span></button>
+      <button data-go="grafo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.3 7.2 10.6 16M16.7 7.2 13.4 16M7.5 6h9"/></svg><span>Grafo<span class="sub">Neo4j · A4</span></span></button>
     </nav>
     <div class="side-foot">
-      <div class="stack-pill"><span class="tag mongo">MongoDB</span><span class="tag redis">Redis</span></div>
+      <div class="stack-pill"><span class="tag mongo">MongoDB</span><span class="tag redis">Redis</span><span class="tag neo">Neo4j</span></div>
       <div>Dados fictícios, iguais aos de <code>scripts/02_inserir_exemplos.js</code>. Tudo roda no navegador.</div>
       <div><button class="btn ghost sm" id="btnReset" type="button">Restaurar dados iniciais</button></div>
     </div>
@@ -533,6 +566,51 @@ pre{margin:0}
             <div class="term-head" style="margin-top:0"><span>redis-cli</span><button class="btn ghost sm" data-clear="termCms" type="button">Limpar</button></div>
             <div class="term" id="termCms" style="height:560px" aria-live="polite"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== TELA 5: GRAFO NEO4J (A4) =============================== -->
+    <section data-tab="grafo" aria-label="Grafo Neo4j">
+      <div class="card" style="margin-bottom:16px">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div style="max-width:760px"><h3>A4 · Grafo de relações do Consentio</h3><p class="small muted" style="margin-top:4px">O MongoDB guarda o paciente com tudo embutido; o Neo4j guarda <b>quem está ligado a quem</b>. São os mesmos dados (mesmos ids), em vértices e arestas, como em <code>neo4j/01_criar_grafo_consentio.cypher</code>. Clique num vértice para ver as propriedades ou numa consulta para ver o padrão percorrido.</p></div>
+          <div class="row"><span class="tag neo" id="gCount"></span><button class="btn sm" id="gReset" type="button">Reorganizar</button></div>
+        </div>
+        <div class="glegend" id="gLegend" aria-label="Rótulos dos vértices (clique para esconder/mostrar)"></div>
+      </div>
+      <div class="grid g-graph">
+        <div class="card" style="padding:10px">
+          <div class="row" style="justify-content:space-between;padding:4px 6px 8px"><span class="small muted" id="gHint">Arraste os vértices · passe o mouse para ver as ligações</span><label class="inline-check small"><input type="checkbox" id="gRelNames" checked> nomes das relações</label></div>
+          <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="Grafo do Consentio com pacientes, profissionais, clínicas, procedimentos, alergias, consultas, documentos, modelos e lotes"></svg>
+        </div>
+        <div class="col" style="gap:16px;min-width:0">
+          <div class="card">
+            <div class="card-h" style="margin-bottom:8px"><div><h3>Consultas Cypher</h3><p>As mesmas do final do script</p></div><button class="btn ghost sm" id="gClear" type="button">Limpar destaque</button></div>
+            <div class="qlist" id="gQueries"></div>
+          </div>
+          <div class="card" id="gDetail"><div class="empty">Clique num vértice do grafo ou numa consulta.</div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px" id="gResultCard" hidden>
+        <div class="card-h"><div><h3 id="gResTitle"></h3><p id="gResExp"></p></div><span class="tag neo" id="gResCount"></span></div>
+        <pre class="code" id="gResCode"></pre>
+        <div class="table-wrap" style="margin-top:12px"><table id="gResTable"></table></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <h3>Modelo do grafo</h3>
+          <p class="small muted" style="margin:4px 0 10px">9 rótulos de vértice e 14 tipos de relacionamento, todos com direção.</p>
+          <div class="table-wrap"><table id="gSchema"></table></div>
+        </div>
+        <div class="card">
+          <h3>Por que um grafo aqui?</h3>
+          <ul class="small muted" style="padding-left:18px;margin:8px 0 0;display:flex;flex-direction:column;gap:6px">
+            <li><b>Alerta de alergia:</b> o padrão Paciente → Consulta → Procedimento → Alergia ← Paciente fecha um ciclo. No grafo é um único <code>MATCH</code>; no MongoDB exigiria vários <code>$lookup</code> e comparar arrays.</li>
+            <li><b>Recall de lote:</b> a partir do nó do lote, um passo chega a todos os pacientes que o receberam, com telefone.</li>
+            <li><b>Impacto de revisar um termo:</b> do modelo para os documentos e daí para os pacientes, seguindo as setas.</li>
+            <li><b>O que não foi para o grafo:</b> odontograma, texto do termo e anamnese completa continuam embutidos no paciente no MongoDB, porque não se ligam a outros dados.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1311,7 +1389,7 @@ function cmsReset() { R.exec(["DEL", CMS_KEY]); Object.keys(cmsExato).forEach((k
 /* ===================================================================
    TELAS
    =================================================================== */
-const TITULOS = { dashboard: "Visão geral", pacientes: "Pacientes & ficha de anamnese", documentos: "Documentos & compliance", redis: "Monitor Redis & estruturas probabilísticas" };
+const TITULOS = { dashboard: "Visão geral", pacientes: "Pacientes & ficha de anamnese", documentos: "Documentos & compliance", redis: "Monitor Redis & estruturas probabilísticas", grafo: "Grafo Neo4j (A4)" };
 function go(tab, sub) {
   $$("section[data-tab]").forEach((s) => s.classList.toggle("active", s.dataset.tab === tab));
   $$(".nav button").forEach((b) => { if (b.dataset.go === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -1331,6 +1409,7 @@ function render(tab) {
   if (tab === "pacientes") renderPacientes();
   if (tab === "documentos") renderDocumentos();
   if (tab === "redis") { refreshKeys(); bfStats(); renderHll(); renderCms(); }
+  if (tab === "grafo") renderGrafo();
 }
 
 /* ---------- Tela 1 ---------- */
@@ -1560,6 +1639,215 @@ $("#formTermo").onsubmit = emitirTermo;
 $("#btnReset").onclick = () => { DB = clone(SEED); selPac = "65d000000000000000000001"; render(currentTab()); toast("Dados restaurados (iguais ao script 02)"); };
 $("#btnTheme").onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("consentio-tema", r.dataset.theme); } catch (e) {} };
 const currentTab = () => $("section[data-tab].active").dataset.tab;
+
+/* ===================================================================
+   GRAFO NEO4J (A4) — espelho de neo4j/01_criar_grafo_consentio.cypher
+   Vértices e arestas iguais ao script; as consultas Q1–Q8 são
+   executadas aqui percorrendo o grafo em JavaScript.
+   =================================================================== */
+const G_COR = { Clinica: "#64748b", Profissional: "#8b5cf6", Dentista: "#7c3aed", Paciente: "#0d9488", Alergia: "#dc2626", Procedimento: "#2563eb", ModeloTermo: "#a16207", Documento: "#d97706", Consulta: "#0891b2", LoteProduto: "#db2777" };
+const G_ROT = ["Paciente", "Profissional", "Clinica", "Alergia", "Procedimento", "ModeloTermo", "Documento", "Consulta", "LoteProduto"];
+const gN = [];
+const gAdd = (key, labels, props, cap) => gN.push({ key, labels, props, cap });
+gAdd("65b000000000000000000001", ["Clinica"], { id: "65b000000000000000000001", nome: "Clínica Sorriso Pleno", cidade: "Uberlândia", uf: "MG", plano: "Business" }, "Sorriso Pleno");
+gAdd("65b000000000000000000002", ["Clinica"], { id: "65b000000000000000000002", nome: "Consultório Dra. Paula Lima", cidade: "Uberlândia", uf: "MG", plano: "Básico" }, "Consult. Paula Lima");
+gAdd("65c000000000000000000001", ["Profissional", "Dentista"], { id: "65c000000000000000000001", nome: "Dra. Mayra Oliveira", papel: "administrador", cro: "MG 45678" }, "Dra. Mayra");
+gAdd("65c000000000000000000002", ["Profissional", "Dentista"], { id: "65c000000000000000000002", nome: "Dr. Lucas Ferreira", papel: "dentista", cro: "MG 51234" }, "Dr. Lucas");
+gAdd("65c000000000000000000003", ["Profissional"], { id: "65c000000000000000000003", nome: "Júlia Martins", papel: "secretaria" }, "Júlia (secretária)");
+gAdd("65c000000000000000000004", ["Profissional", "Dentista"], { id: "65c000000000000000000004", nome: "Dra. Paula Lima", papel: "administrador", cro: "MG 60321" }, "Dra. Paula");
+gAdd("65d000000000000000000001", ["Paciente"], { id: "65d000000000000000000001", nome: "Ana Beatriz Souza", cpf: "123.456.789-09", nascimento: "1992-04-15", telefone: "(34) 99999-1111" }, "Ana Beatriz");
+gAdd("65d000000000000000000002", ["Paciente"], { id: "65d000000000000000000002", nome: "Carlos Eduardo Ribeiro", cpf: "987.654.321-00", nascimento: "1978-11-02", telefone: "(34) 98888-2222" }, "Carlos Eduardo");
+gAdd("65d000000000000000000003", ["Paciente"], { id: "65d000000000000000000003", nome: "Helena Costa Almeida", nascimento: "2015-06-30", telefone: "(34) 97777-3333", responsavel: "Fernanda Costa Almeida" }, "Helena");
+gAdd("65d000000000000000000004", ["Paciente"], { id: "65d000000000000000000004", nome: "Pedro Henrique Nunes", cpf: "555.666.777-88", nascimento: "1999-01-21" }, "Pedro Henrique");
+gAdd("dipirona", ["Alergia"], { nome: "dipirona", tipo: "medicamento" }, "dipirona");
+gAdd("látex", ["Alergia"], { nome: "látex", tipo: "material" }, "látex");
+gAdd("penicilina", ["Alergia"], { nome: "penicilina", tipo: "medicamento" }, "penicilina");
+[["CIR-001", "Exodontia simples", "cirurgia", "Exodontia"], ["DEN-010", "Clareamento dental de consultório", "dentistica", "Clareamento"], ["HOF-001", "Aplicação de toxina botulínica", "harmonizacao_orofacial", "Toxina botulínica"], ["HOF-002", "Preenchimento labial com ácido hialurônico", "harmonizacao_orofacial", "Preenchimento"], ["END-001", "Tratamento endodôntico (molar)", "endodontia", "Canal (endodontia)"], ["CLI-001", "Profilaxia (limpeza)", "clinica_geral", "Profilaxia"]]
+  .forEach(([c, n, cat, cap]) => gAdd(c, ["Procedimento"], { codigo: c, nome: n, categoria: cat }, cap));
+[["65e000000000000000000001", "Termo de Consentimento — Exodontia", 2], ["65e000000000000000000002", "Termo de Consentimento — Clareamento Dental", 1], ["65e000000000000000000003", "Termo de Consentimento — Toxina Botulínica", 3], ["65e000000000000000000004", "Termo de Consentimento — Preenchimento com Ácido Hialurônico", 1], ["65e000000000000000000005", "Termo de Consentimento — Tratamento Endodôntico", 1]]
+  .forEach(([id, t, v]) => gAdd(id, ["ModeloTermo"], { id, titulo: t, versao: v }, "Modelo " + t.replace("Termo de Consentimento — ", "").replace(" com Ácido Hialurônico", "").replace(" Dental", "") + " v" + v));
+[["660000000000000000000001", "Termo de Consentimento — Toxina Botulínica", "2026-10-28T14:55:00Z", "62644f687e6ee0b0e0e3032738abac4d4d1d2513279c38b373750eb07113d8e7", "Termo Toxina"], ["660000000000000000000002", "Termo de Consentimento — Tratamento Endodôntico", "2026-10-30T11:40:00Z", "6825460ecd668106742a7c5563464a0a82891befa9b71e705f09d921291be413", "Termo Canal"], ["660000000000000000000003", "Termo de Consentimento — Exodontia", "2026-11-03T12:15:00Z", "904060c09cde36416ea258dd1fba1adc11bc4861723c074dc604c75814e79b9d", "Termo Exodontia"]]
+  .forEach(([id, t, g, h, cap]) => gAdd(id, ["Documento"], { id, titulo: t, gerado_em: g, hash_sha256: h }, cap));
+[["661000000000000000000001", "2026-10-28T14:30:00Z", "2026-10-28T15:30:00Z", "realizado"], ["661000000000000000000002", "2026-11-12T14:30:00Z", "2026-11-12T15:00:00Z", "confirmado", "Retorno de 15 dias para avaliação da toxina."], ["661000000000000000000003", "2026-11-05T13:00:00Z", "2026-11-05T14:00:00Z", "agendado"], ["661000000000000000000004", "2026-11-04T19:00:00Z", "2026-11-04T19:40:00Z", "agendado"], ["661000000000000000000005", "2026-11-06T12:00:00Z", "2026-11-06T13:30:00Z", "agendado"]]
+  .forEach(([id, i, f, s, o]) => gAdd(id, ["Consulta"], { id, inicio: i, fim: f, status: s, ...(o ? { observacoes: o } : {}) }, "Consulta " + fmtD(i).slice(0, 5)));
+gAdd("C1234AB", ["LoteProduto"], { lote: "C1234AB", produto: "Botox 100U", tipo: "toxina", validade: "2027-09-30" }, "Lote C1234AB");
+gAdd("AH98765", ["LoteProduto"], { lote: "AH98765", produto: "Ácido hialurônico 1 mL", tipo: "preenchimento", validade: "2027-12-31" }, "Lote AH98765");
+
+const gR = [];
+const gRel = (a, t, b, props = {}) => gR.push({ a, t, b, props });
+const C1 = "65b000000000000000000001", C2 = "65b000000000000000000002", MAY = "65c000000000000000000001", LUC = "65c000000000000000000002", JUL = "65c000000000000000000003", PAU = "65c000000000000000000004";
+const ANA = "65d000000000000000000001", CAR = "65d000000000000000000002", HEL = "65d000000000000000000003", PED = "65d000000000000000000004";
+gRel(MAY, "TRABALHA_EM", C1, { papel: "administrador" }); gRel(LUC, "TRABALHA_EM", C1, { papel: "dentista" }); gRel(JUL, "TRABALHA_EM", C1, { papel: "secretaria" }); gRel(PAU, "TRABALHA_EM", C2, { papel: "administrador" });
+gRel(ANA, "PACIENTE_DE", C1, { desde: "2026-10-20" }); gRel(CAR, "PACIENTE_DE", C1, { desde: "2026-09-12" }); gRel(HEL, "PACIENTE_DE", C1, { desde: "2026-10-05" }); gRel(PED, "PACIENTE_DE", C2, { desde: "2026-10-26" });
+gRel(ANA, "TEM_ALERGIA", "dipirona", { registrada_em: "2026-10-20", fonte: "anamnese" }); gRel(HEL, "TEM_ALERGIA", "látex", { registrada_em: "2026-10-05", fonte: "anamnese" });
+["HOF-001", "HOF-002", "CLI-001"].forEach((p) => gRel(MAY, "REALIZA", p)); ["CIR-001", "END-001", "CLI-001"].forEach((p) => gRel(LUC, "REALIZA", p)); ["DEN-010", "CLI-001"].forEach((p) => gRel(PAU, "REALIZA", p));
+[["CIR-001", 1], ["DEN-010", 2], ["HOF-001", 3], ["HOF-002", 4], ["END-001", 5]].forEach(([p, m]) => gRel(p, "USA_MODELO", "65e00000000000000000000" + m));
+gRel("CIR-001", "PODE_EXPOR_A", "dipirona", { contexto: "analgésico no pós-operatório" }); gRel("CIR-001", "PODE_EXPOR_A", "penicilina", { contexto: "antibiótico profilático" });
+gRel("CLI-001", "PODE_EXPOR_A", "látex", { contexto: "luvas e taça de borracha" }); gRel("END-001", "PODE_EXPOR_A", "látex", { contexto: "dique de borracha (isolamento absoluto)" }); gRel("DEN-010", "PODE_EXPOR_A", "látex", { contexto: "dique de borracha (barreira gengival)" });
+[[ANA, "661000000000000000000001", MAY, "HOF-001", "2026-10-20T13:05:00Z"], [ANA, "661000000000000000000002", MAY, "HOF-001", "2026-10-28T15:20:00Z"], [CAR, "661000000000000000000003", LUC, "CIR-001", "2026-11-03T12:20:00Z"], [HEL, "661000000000000000000004", LUC, "CLI-001", "2026-10-05T14:10:00Z"], [PED, "661000000000000000000005", PAU, "DEN-010", "2026-10-26T10:05:00Z"]]
+  .forEach(([p, c, d, pr, em]) => { gRel(p, "AGENDOU", c, { criado_em: em }); gRel(d, "ATENDE", c); gRel(c, "PARA", pr); });
+[[MAY, "660000000000000000000001", ANA, "HOF-001", "65e000000000000000000003", 3, "2026-10-28T14:55:00Z", { status: "assinado", assinado_em: "2026-10-28T15:05:00Z", metodo: "presencial_tablet" }],
+ [LUC, "660000000000000000000002", CAR, "END-001", "65e000000000000000000005", 1, "2026-10-30T11:40:00Z", { status: "assinado", assinado_em: "2026-10-30T11:50:00Z", metodo: "presencial_papel" }],
+ [LUC, "660000000000000000000003", CAR, "CIR-001", "65e000000000000000000001", 2, "2026-11-03T12:15:00Z", { status: "enviado" }]]
+  .forEach(([d, doc, p, pr, m, v, em, rt]) => { gRel(d, "EMITIU", doc, { em }); gRel(p, "RECEBEU_TERMO", doc, rt); gRel(doc, "REFERENTE_A", pr); gRel(doc, "BASEADO_EM", m, { versao: v }); });
+gRel(ANA, "TRATADO_COM", "C1234AB", { data: "2026-10-28T15:00:00Z", regioes: ["frontal", "glabela", "orbicular direito", "orbicular esquerdo"], quantidade: 46, unidade: "U" });
+gRel(ANA, "TRATADO_COM", "AH98765", { data: "2026-09-15T15:00:00Z", regioes: ["lábio superior", "lábio inferior"], quantidade: 0.9, unidade: "mL" });
+
+const gByKey = Object.fromEntries(gN.map((n) => [n.key, n]));
+const gHas = (n, l) => n.labels.includes(l);
+const out = (k, t) => gR.filter((r) => r.a === k && (!t || r.t === t));
+const inn = (k, t) => gR.filter((r) => r.b === k && (!t || r.t === t));
+const P = (k) => gByKey[k].props;
+const gMain = (n) => (gHas(n, "Dentista") ? "Dentista" : n.labels[0]);
+
+const G_SCHEMA = [
+  ["Profissional", "TRABALHA_EM", "Clinica", "papel"], ["Paciente", "PACIENTE_DE", "Clinica", "desde"], ["Paciente", "TEM_ALERGIA", "Alergia", "registrada_em, fonte"],
+  ["Dentista", "REALIZA", "Procedimento", "—"], ["Procedimento", "USA_MODELO", "ModeloTermo", "—"], ["Procedimento", "PODE_EXPOR_A", "Alergia", "contexto"],
+  ["Paciente", "AGENDOU", "Consulta", "criado_em"], ["Dentista", "ATENDE", "Consulta", "—"], ["Consulta", "PARA", "Procedimento", "—"],
+  ["Dentista", "EMITIU", "Documento", "em"], ["Paciente", "RECEBEU_TERMO", "Documento", "status, assinado_em, metodo"], ["Documento", "REFERENTE_A", "Procedimento", "—"],
+  ["Documento", "BASEADO_EM", "ModeloTermo", "versao"], ["Paciente", "TRATADO_COM", "LoteProduto", "data, regioes, quantidade, unidade"],
+];
+
+/* ---------- consultas Q1–Q8 (mesmo Cypher do script) ---------- */
+const G_Q = [
+  { id: "q1", t: "Q1 · Tipos de vértices e relacionamentos", exp: "Prova do requisito da A4: conta os vértices por rótulo e as arestas por tipo.",
+    cy: "MATCH (n)\nRETURN labels(n) AS rotulos, count(*) AS total\nORDER BY total DESC;\n\nMATCH ()-[r]->()\nRETURN type(r) AS relacionamento, count(*) AS total\nORDER BY total DESC;",
+    run() { const c = {}; gN.forEach((n) => { const k = JSON.stringify(n.labels); c[k] = (c[k] || 0) + 1; }); const r = {}; gR.forEach((x) => (r[x.t] = (r[x.t] || 0) + 1));
+      const rows = [...Object.entries(c).map(([k, v]) => ["vértice", JSON.parse(k).map((l) => ":" + l).join(""), v]), ...Object.entries(r).map(([k, v]) => ["relacionamento", k, v])].sort((a, b) => (a[0] === b[0] ? b[2] - a[2] : a[0] === "vértice" ? -1 : 1));
+      return { cols: ["tipo", "nome", "total"], rows, nodes: gN.map((n) => n.key), rels: gR }; } },
+  { id: "q2", t: "Q2 · Alerta de alergia antes da consulta", exp: "Ciclo Paciente → Consulta → Procedimento → Alergia ← Paciente: o procedimento agendado pode expor o paciente a algo de que ele é alérgico.",
+    cy: 'MATCH (p:Paciente)-[:AGENDOU]->(c:Consulta)-[:PARA]->(pr:Procedimento)-[e:PODE_EXPOR_A]->(a:Alergia)<-[:TEM_ALERGIA]-(p),\n      (d:Dentista)-[:ATENDE]->(c)\nWHERE c.status IN ["agendado", "confirmado"]\nRETURN p.nome AS paciente, a.nome AS alergia, pr.nome AS procedimento,\n       e.contexto AS risco, c.inicio AS quando, d.nome AS avisar_dentista;',
+    run() { const rows = [], nodes = new Set(), rels = [];
+      gN.filter((n) => gHas(n, "Paciente")).forEach((p) => out(p.key, "AGENDOU").forEach((ag) => { const c = gByKey[ag.b]; if (!["agendado", "confirmado"].includes(c.props.status)) return;
+        out(c.key, "PARA").forEach((pa) => out(pa.b, "PODE_EXPOR_A").forEach((e) => { const ta = out(p.key, "TEM_ALERGIA").find((x) => x.b === e.b); if (!ta) return;
+          inn(c.key, "ATENDE").forEach((at) => { rows.push([P(p.key).nome, e.b, P(pa.b).nome, e.props.contexto, fmtDT(c.props.inicio), P(at.a).nome]); [p.key, c.key, pa.b, e.b, at.a].forEach((k) => nodes.add(k)); rels.push(ag, pa, e, ta, at); }); })); }));
+      return { cols: ["paciente", "alergia", "procedimento", "risco", "quando", "avisar_dentista"], rows, nodes: [...nodes], rels }; } },
+  { id: "q3", t: "Q3 · Termos pendentes de assinatura", exp: "Do dentista que emitiu ao paciente que ainda não assinou; a recepção já vê o telefone.",
+    cy: 'MATCH (d:Dentista)-[:EMITIU]->(doc:Documento)<-[r:RECEBEU_TERMO]-(p:Paciente)\nWHERE r.status <> "assinado"\nRETURN doc.titulo AS documento, r.status AS status, p.nome AS paciente,\n       p.telefone AS telefone, d.nome AS emitido_por\nORDER BY doc.gerado_em DESC;',
+    run() { const rows = [], nodes = new Set(), rels = [];
+      gR.filter((r) => r.t === "RECEBEU_TERMO" && r.props.status !== "assinado").forEach((r) => inn(r.b, "EMITIU").forEach((em) => { rows.push([P(r.b).titulo, r.props.status, P(r.a).nome, P(r.a).telefone ?? "—", P(em.a).nome, P(r.b).gerado_em]); [r.a, r.b, em.a].forEach((k) => nodes.add(k)); rels.push(r, em); }));
+      rows.sort((a, b) => b[5].localeCompare(a[5])); return { cols: ["documento", "status", "paciente", "telefone", "emitido_por"], rows: rows.map((r) => r.slice(0, 5)), nodes: [...nodes], rels }; } },
+  { id: "q4", t: "Q4 · Recall do lote C1234AB", exp: "Rastreabilidade: a partir do nó do lote, um passo chega a todo paciente que recebeu o produto.",
+    cy: 'MATCH (p:Paciente)-[t:TRATADO_COM]->(l:LoteProduto {lote: "C1234AB"})\nRETURN l.produto AS produto, p.nome AS paciente, p.telefone AS telefone,\n       t.data AS aplicado_em, t.quantidade AS quantidade, t.unidade AS unidade;',
+    run() { const rels = inn("C1234AB", "TRATADO_COM"); return { cols: ["produto", "paciente", "telefone", "aplicado_em", "quantidade", "unidade"], rows: rels.map((t) => [P("C1234AB").produto, P(t.a).nome, P(t.a).telefone ?? "—", fmtDT(t.props.data), t.props.quantidade, t.props.unidade]), nodes: ["C1234AB", ...rels.map((r) => r.a)], rels }; } },
+  { id: "q5", t: "Q5 · Quem pode atender o Carlos no canal?", exp: "Dentistas da mesma clínica do paciente que realizam o procedimento END-001.",
+    cy: 'MATCH (p:Paciente {nome: "Carlos Eduardo Ribeiro"})-[:PACIENTE_DE]->(cl:Clinica)<-[:TRABALHA_EM]-(d:Dentista)-[:REALIZA]->(pr:Procedimento {codigo: "END-001"})\nRETURN p.nome AS paciente, pr.nome AS procedimento, d.nome AS dentista, d.cro AS cro, cl.nome AS clinica;',
+    run() { const rows = [], nodes = new Set(), rels = [];
+      out(CAR, "PACIENTE_DE").forEach((pd) => inn(pd.b, "TRABALHA_EM").forEach((tw) => { if (!gHas(gByKey[tw.a], "Dentista")) return; const re = out(tw.a, "REALIZA").find((x) => x.b === "END-001"); if (!re) return;
+        rows.push([P(CAR).nome, P("END-001").nome, P(tw.a).nome, P(tw.a).cro, P(pd.b).nome]); [CAR, pd.b, tw.a, "END-001"].forEach((k) => nodes.add(k)); rels.push(pd, tw, re); }));
+      return { cols: ["paciente", "procedimento", "dentista", "cro", "clinica"], rows, nodes: [...nodes], rels }; } },
+  { id: "q6", t: "Q6 · Impacto de revisar o modelo de Exodontia", exp: "Do modelo, pelas setas BASEADO_EM e RECEBEU_TERMO, até os pacientes cujos termos usaram a versão atual.",
+    cy: 'MATCH (m:ModeloTermo {id: "65e000000000000000000001"})<-[b:BASEADO_EM]-(doc:Documento)<-[r:RECEBEU_TERMO]-(p:Paciente)\nRETURN m.titulo AS modelo, b.versao AS versao_usada, p.nome AS paciente, r.status AS status;',
+    run() { const M = "65e000000000000000000001", rows = [], nodes = new Set([M]), rels = [];
+      inn(M, "BASEADO_EM").forEach((b) => inn(b.a, "RECEBEU_TERMO").forEach((r) => { rows.push([P(M).titulo, b.props.versao, P(r.a).nome, r.props.status]); nodes.add(b.a); nodes.add(r.a); rels.push(b, r); }));
+      return { cols: ["modelo", "versao_usada", "paciente", "status"], rows, nodes: [...nodes], rels }; } },
+  { id: "q7", t: "Q7 · Vizinhança da Helena", exp: "Tudo a 1 passo da paciente, em qualquer direção: o \"prontuário em grafo\".",
+    cy: 'MATCH (p:Paciente {nome: "Helena Costa Almeida"})-[r]-(x)\nRETURN type(r) AS relacionamento, labels(x) AS tipo, coalesce(x.nome, x.titulo, x.id) AS vizinho;',
+    run() { const rels = gR.filter((r) => r.a === HEL || r.b === HEL);
+      return { cols: ["relacionamento", "tipo", "vizinho"], rows: rels.map((r) => { const x = gByKey[r.a === HEL ? r.b : r.a]; return [r.t, x.labels.map((l) => ":" + l).join(""), x.props.nome ?? x.props.titulo ?? x.props.id]; }), nodes: [HEL, ...rels.map((r) => (r.a === HEL ? r.b : r.a))], rels }; } },
+  { id: "q8", t: "Q8 · Carga de cada dentista", exp: "Conta, por dentista, as consultas atendidas e os termos emitidos (OPTIONAL MATCH mantém quem tem zero).",
+    cy: "MATCH (d:Dentista)\nOPTIONAL MATCH (d)-[:ATENDE]->(c:Consulta)\nWITH d, count(DISTINCT c) AS consultas\nOPTIONAL MATCH (d)-[:EMITIU]->(doc:Documento)\nRETURN d.nome AS dentista, consultas, count(DISTINCT doc) AS termos_emitidos\nORDER BY consultas DESC, dentista;",
+    run() { const ds = gN.filter((n) => gHas(n, "Dentista")); const rels = []; const rows = ds.map((d) => { const a = out(d.key, "ATENDE"), e = out(d.key, "EMITIU"); rels.push(...a, ...e); return [d.props.nome, a.length, e.length]; }).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+      return { cols: ["dentista", "consultas", "termos_emitidos"], rows, nodes: [...ds.map((d) => d.key), ...rels.map((r) => r.b)], rels }; } },
+];
+
+/* ---------- layout (força dirigida, determinístico) ---------- */
+const GW = 1000, GH = 640;
+let gPos = {}, gHidden = new Set(), gHL = null, gSel = null;
+function gLayout() {
+  const ns = gN, idx = Object.fromEntries(ns.map((n, i) => [n.key, i]));
+  const ord = ["Clinica", "Profissional", "Paciente", "Alergia", "Procedimento", "ModeloTermo", "Documento", "Consulta", "LoteProduto"];
+  const P2 = ns.map((n, i) => { const g = ord.indexOf(n.labels[0]), a = (g / ord.length) * Math.PI * 2 + i * 0.37; return { x: GW / 2 + Math.cos(a) * 260 + (i % 5) * 7, y: GH / 2 + Math.sin(a) * 200 + (i % 3) * 9, vx: 0, vy: 0 }; });
+  const E = gR.map((r) => [idx[r.a], idx[r.b]]);
+  for (let it = 0; it < 500; it++) {
+    const t = 1 - it / 500;
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+      let dx = P2[j].x - P2[i].x, dy = P2[j].y - P2[i].y, d2 = dx * dx + dy * dy || 1, d = Math.sqrt(d2), f = 5200 / d2;
+      dx /= d; dy /= d; P2[i].vx -= dx * f; P2[i].vy -= dy * f; P2[j].vx += dx * f; P2[j].vy += dy * f;
+    }
+    E.forEach(([a, b]) => { const dx = P2[b].x - P2[a].x, dy = P2[b].y - P2[a].y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 95) * 0.02; P2[a].vx += (dx / d) * f; P2[a].vy += (dy / d) * f; P2[b].vx -= (dx / d) * f; P2[b].vy -= (dy / d) * f; });
+    P2.forEach((p) => { p.vx += (GW / 2 - p.x) * 0.004; p.vy += (GH / 2 - p.y) * 0.006; p.x += Math.max(-12, Math.min(12, p.vx)) * t; p.y += Math.max(-12, Math.min(12, p.vy)) * t; p.vx *= 0.5; p.vy *= 0.5; });
+  }
+  const xs = P2.map((p) => p.x), ys = P2.map((p) => p.y), mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+  ns.forEach((n, i) => (gPos[n.key] = { x: 60 + ((P2[i].x - mnx) / (mxx - mnx || 1)) * (GW - 120), y: 40 + ((P2[i].y - mny) / (mxy - mny || 1)) * (GH - 90) }));
+}
+const gR_ = (n) => (gHas(n, "Paciente") ? 17 : gHas(n, "Clinica") ? 18 : gHas(n, "Profissional") ? 15 : 12);
+function gDraw() {
+  const svg = $("#graph"), on = (k) => !gHidden.has(gMain(gByKey[k])) && !(gHidden.has("Profissional") && gHas(gByKey[k], "Profissional"));
+  const hlN = gHL ? new Set(gHL.nodes) : null, hlR = gHL ? new Set(gHL.rels) : null, names = $("#gRelNames").checked;
+  const nb = gSel ? new Set([gSel, ...gR.filter((r) => r.a === gSel || r.b === gSel).flatMap((r) => [r.a, r.b])]) : null;
+  const dimN = (k) => (hlN ? !hlN.has(k) : nb ? !nb.has(k) : false);
+  const dimR = (r) => (hlR ? !hlR.has(r) : gSel ? !(r.a === gSel || r.b === gSel) : false);
+  let h = `<defs>${Object.entries(G_COR).map(([l, c]) => `<marker id="ar-${l}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="${c}"/></marker>`).join("")}<marker id="ar-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--border-strong)"/></marker></defs>`;
+  gR.forEach((r) => {
+    if (!on(r.a) || !on(r.b)) return;
+    const A = gPos[r.a], B = gPos[r.b], ra = gR_(gByKey[r.a]), rb = gR_(gByKey[r.b]); const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
+    const x1 = A.x + (dx / d) * ra, y1 = A.y + (dy / d) * ra, x2 = B.x - (dx / d) * (rb + 3), y2 = B.y - (dy / d) * (rb + 3), dim = dimR(r), col = G_COR[gMain(gByKey[r.a])];
+    h += `<g class="ge${dim ? " dim" : ""}${hlR && hlR.has(r) ? " hot" : ""}"><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${dim ? "var(--border-strong)" : col}" marker-end="url(#ar-${dim ? "dim" : gMain(gByKey[r.a])})"/>`;
+    if (names && !dim) { const ang = (Math.atan2(dy, dx) * 180) / Math.PI, flip = ang > 90 || ang < -90; h += `<text class="gel" x="${((x1 + x2) / 2).toFixed(1)}" y="${((y1 + y2) / 2 - 3).toFixed(1)}" transform="rotate(${(flip ? ang + 180 : ang).toFixed(1)} ${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)})">${r.t}</text>`; }
+    h += `</g>`;
+  });
+  gN.forEach((n) => {
+    if (!on(n.key)) return;
+    const p = gPos[n.key], r = gR_(n), m = gMain(n), dim = dimN(n.key);
+    h += `<g class="gn${dim ? " dim" : ""}${gSel === n.key ? " sel" : ""}" data-gk="${esc(n.key)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(n.labels.join(":") + " " + n.cap)}">
+      <circle r="${r}" fill="${G_COR[m]}"/>${gHas(n, "Dentista") ? `<circle r="${r + 3.5}" fill="none" stroke="${G_COR.Dentista}" stroke-width="1.5" stroke-dasharray="3 2"/>` : ""}
+      <text class="gnl" y="${r + 13}">${esc(n.cap)}</text></g>`;
+  });
+  svg.innerHTML = h;
+}
+function gRenderSide() {
+  const cnt = {}; gN.forEach((n) => { const m = gMain(n); cnt[m] = (cnt[m] || 0) + 1; });
+  $("#gLegend").innerHTML = ["Paciente", "Dentista", "Profissional", "Clinica", "Alergia", "Procedimento", "ModeloTermo", "Documento", "Consulta", "LoteProduto"].map((l) => `<button type="button" class="lg${gHidden.has(l) ? " off" : ""}" data-gl="${l}"><i style="background:${G_COR[l]}"></i>:${l === "Dentista" ? "Profissional:Dentista" : l}${l === "Profissional" ? " (só)" : ""} <b>${cnt[l] || 0}</b></button>`).join("");
+  $("#gCount").textContent = `${gN.length} vértices · ${gR.length} arestas · ${G_ROT.length} rótulos · ${new Set(gR.map((r) => r.t)).size} tipos de relação`;
+  $("#gQueries").innerHTML = G_Q.map((q) => `<button type="button" class="qbtn${gHL && gHL.id === q.id ? " on" : ""}" data-gq="${q.id}"><b>${esc(q.t)}</b><span>${esc(q.exp)}</span></button>`).join("");
+  $("#gSchema").innerHTML = `<thead><tr><th>Origem</th><th>Relacionamento</th><th>Destino</th><th>Propriedades</th></tr></thead><tbody>` + G_SCHEMA.map(([a, t, b, p]) => `<tr><td><span class="gdot" style="background:${G_COR[a]}"></span>${a}</td><td><code>-[:${t}]-&gt;</code></td><td><span class="gdot" style="background:${G_COR[b]}"></span>${b}</td><td class="small muted">${p}</td></tr>`).join("") + "</tbody>";
+}
+function gCypherProps(o) { return "{" + Object.entries(o).map(([k, v]) => `${k}: ${typeof v === "string" ? '"' + v + '"' : JSON.stringify(v)}`).join(", ") + "}"; }
+function gShowNode(k) {
+  const n = gByKey[k]; gSel = k; gHL = null;
+  const rels = gR.filter((r) => r.a === k || r.b === k);
+  const keyProp = n.props.id ? "id" : n.props.codigo ? "codigo" : n.props.lote ? "lote" : "nome";
+  $("#gDetail").innerHTML = `<div class="card-h" style="margin-bottom:8px"><div><h3>${esc(n.props.nome || n.props.titulo || n.cap)}</h3><p>${n.labels.map((l) => `<span class="tag" style="background:${G_COR[l]}22;color:${G_COR[l]}">:${l}</span>`).join(" ")}</p></div></div>
+    <pre class="code" style="max-height:170px">${esc(`(:${n.labels.join(":")} ${gCypherProps(n.props)})`)}</pre>
+    <div class="sec-title">${rels.length} relacionamento(s)</div>
+    <div class="mini-list">${rels.map((r) => { const outg = r.a === k, o = gByKey[outg ? r.b : r.a]; return `<button type="button" class="mini-item" data-gk="${esc(o.key)}" style="cursor:pointer;text-align:left;color:inherit;font:inherit"><span><code>${outg ? `-[:${r.t}]->` : `<-[:${r.t}]-`}</code> ${esc(o.cap)}${Object.keys(r.props).length ? `<br><span class="small muted">${esc(gCypherProps(r.props))}</span>` : ""}</span></button>`; }).join("")}</div>
+    <div class="sec-title">Cypher</div><pre class="code" style="max-height:90px">${esc(`MATCH (n:${n.labels[0]} {${keyProp}: "${n.props[keyProp]}"})-[r]-(x)\nRETURN n, type(r), x;`)}</pre>`;
+  gDraw(); gRenderSide();
+}
+function gRunQuery(id) {
+  const q = G_Q.find((x) => x.id === id), r = q.run(); gHL = { id, nodes: r.nodes, rels: r.rels }; gSel = null;
+  $("#gResultCard").hidden = false; $("#gResTitle").textContent = q.t; $("#gResExp").textContent = q.exp; $("#gResCount").textContent = `${r.rows.length} linha(s)`;
+  $("#gResCode").innerHTML = hiCypher(q.cy);
+  $("#gResTable").innerHTML = `<thead><tr>${r.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${r.rows.length ? r.rows.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${r.cols.length}"><div class="empty">Nenhuma linha.</div></td></tr>`}</tbody>`;
+  $("#gDetail").innerHTML = `<div class="card-h" style="margin-bottom:6px"><div><h3>${esc(q.t)}</h3><p>${esc(q.exp)}</p></div></div><div class="small muted">Vértices e arestas do padrão em destaque no grafo; o resultado completo aparece abaixo.</div><button class="btn sm" type="button" style="margin-top:10px" id="gGoRes">Ver resultado ↓</button>`;
+  gDraw(); gRenderSide();
+}
+function hiCypher(src) {
+  return esc(src).replace(/(\/\/[^\n]*)/g, '<span class="c">$1</span>').replace(/(&quot;[^&\n]*?&quot;)/g, '<span class="s">$1</span>')
+    .replace(/\b(MATCH|OPTIONAL MATCH|WHERE|RETURN|WITH|ORDER BY|DESC|AS|IN|AND|count|DISTINCT|labels|type|coalesce)\b/g, '<span class="k">$1</span>').replace(/(:[A-Z][A-Za-z_]+)/g, '<span class="f">$1</span>');
+}
+function renderGrafo() { if (!Object.keys(gPos).length) gLayout(); gRenderSide(); gDraw(); }
+/* arrastar vértices */
+(function gDrag() {
+  let drag = null;
+  const pt = (e) => { const s = $("#graph"), r = s.getBoundingClientRect(), sc = Math.max(GW / r.width, GH / r.height); const ox = (r.width * sc - GW) / 2, oy = (r.height * sc - GH) / 2; return { x: (e.clientX - r.left) * sc - ox, y: (e.clientY - r.top) * sc - oy }; };
+  document.addEventListener("pointerdown", (e) => { const g = e.target.closest("#graph .gn"); if (!g) return; drag = { k: g.dataset.gk, moved: false }; e.preventDefault(); });
+  document.addEventListener("pointermove", (e) => { if (!drag) return; const p = pt(e); gPos[drag.k] = { x: Math.max(20, Math.min(GW - 20, p.x)), y: Math.max(20, Math.min(GH - 30, p.y)) }; drag.moved = true; gDraw(); });
+  document.addEventListener("pointerup", () => { if (drag && !drag.moved) gShowNode(drag.k); drag = null; });
+  document.addEventListener("keydown", (e) => { const g = e.target.closest && e.target.closest("#graph .gn"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); gShowNode(g.dataset.gk); } });
+  document.addEventListener("mouseover", (e) => { const g = e.target.closest("#graph .gn"); if (!g || drag || gHL) return; const k = g.dataset.gk, n = gByKey[k], deg = gR.filter((r) => r.a === k || r.b === k).length; $("#gHint").textContent = `${n.labels.map((l) => ":" + l).join("")} · ${n.props.nome || n.props.titulo || n.cap} · ${deg} ligação(ões)`; });
+})();
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.gq) gRunQuery(b.dataset.gq);
+  if (b.dataset.gk && !b.closest("#graph")) gShowNode(b.dataset.gk);
+  if (b.dataset.gl) { gHidden.has(b.dataset.gl) ? gHidden.delete(b.dataset.gl) : gHidden.add(b.dataset.gl); gDraw(); gRenderSide(); }
+  if (b.id === "gGoRes") $("#gResultCard").scrollIntoView({ behavior: "smooth" });
+  if (b.id === "gClear") { gHL = null; gSel = null; $("#gResultCard").hidden = true; $("#gDetail").innerHTML = '<div class="empty">Clique num vértice do grafo ou numa consulta.</div>'; gDraw(); gRenderSide(); }
+  if (b.id === "gReset") { gPos = {}; gLayout(); gDraw(); }
+});
+$("#gRelNames").onchange = gDraw;
 
 /* ---------------------------- inicialização ---------------------------- */
 function seedBloom() {
